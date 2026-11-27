@@ -1,7 +1,8 @@
-# Fraction module (Deliverable 4, INF201)
+# Fraction class
 # by Zuzanna Magdalena Smolinska and Sondre Aasheim
 
-from math import gcd                    # to simplify fractions
+
+from math import gcd
 
 
 class Fraction:
@@ -176,4 +177,3 @@ class Fraction:
         Convert the fraction to a decimal number, e.g. float(1/2) = 0.5.
         """
         return self._numerator / self._denominator
-    

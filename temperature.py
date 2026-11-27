@@ -1,5 +1,6 @@
-# Temperature module (Deliverable 4, INF201)
+# Temperature class
 # by Zuzanna Magdalena Smolinska and Sondre Aasheim
+
 
 class Temperature:
     """
@@ -11,7 +12,7 @@ class Temperature:
 
     def __init__(self, value: float, unit: str = "C") -> None:
         """
-        Creating a temperature with a value and a unit
+        Creating a temperature with a value and a unit.
 
         value: the temperature value
         unit: "C", "F" or "K" (not case-sensitive, default "C")
@@ -25,18 +26,20 @@ class Temperature:
         self._value = float(value)                         # stored as a float, so 25 becomes 25.0
         self._unit = unit
 
-        if self.to_kelvin() < -self.TOLERANCE:             # the temperature cannot be below absolute zero (0 K)
+        if self.to_kelvin() < -self.TOLERANCE:
             raise ValueError("Temperature cannot be below absolute zero (0 K)")
 
 
-    @property                        # read-only: can be read, but not changed
+    # value and unit are read-only: they can be read, but not changed from outside the class
+
+    @property
     def value(self) -> float:
         """
         Return the temperature value.
         """
         return self._value
 
-    @property                        # read-only: can be read, but not changed
+    @property
     def unit(self) -> str:
         """
         Return the temperature unit ("C", "F" or "K").
@@ -106,22 +109,21 @@ class Temperature:
         """
         Show the temperature in a readable way, e.g. 25.00 °C.
         """
-        if self._unit == "K":
-            return f"{self._value:.2f} K"               # Kelvin is written without the degree sign
+        if self._unit == "K":                               # Kelvin is written without the degree sign
+            return f"{self._value:.2f} K"                   # :.2f means a number with two decimals
         else:
             return f"{self._value:.2f} °{self._unit}"
 
-    """ 
-    All comparisons use the tolerance, so tiny rounding errors don't change the result.
-    Comparing a Temperature with something else returns NotImplemented.
-    """
+    
+    # all comparisons use the tolerance, so small rounding errors don't change the result
+    # comparing a Temperature with something else returns NotImplemented
 
     def __eq__(self, other: object) -> bool:
         """
         Equal: the difference in Kelvin is within the tolerance.
         """
         if not isinstance(other, Temperature):
-            return NotImplemented                           # we can only compare with another Temperature
+            return NotImplemented
         return abs(self.to_kelvin() - other.to_kelvin()) <= self.TOLERANCE
 
     def __ne__(self, other: object) -> bool:

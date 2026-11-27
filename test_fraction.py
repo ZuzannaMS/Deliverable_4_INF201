@@ -1,9 +1,9 @@
-# Tests for the Fraction class (Deliverable 4, INF201)
-# Written by Zuzanna Magdalena Smolinska and Sondre Aasheim
-# Run with: python -m pytest -v test_fraction.py
+# Tests for the Fraction class
+# python -m pytest -v test_fraction.py -> to run the tests
+# by Zuzanna Magdalena Smolinska and Sondre Aasheim
+
 
 import pytest
-
 from fraction import Fraction
 
 
@@ -221,4 +221,3 @@ def test_float(numerator, denominator, expected):
     float() should give the fraction as a decimal number.
     """
     assert float(Fraction(numerator, denominator)) == pytest.approx(expected)
-    

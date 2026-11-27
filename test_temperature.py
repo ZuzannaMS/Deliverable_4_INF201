@@ -1,11 +1,13 @@
-# Tests for the Temperature class (Deliverable 4, INF201)
+# Tests for the Temperature class
+# python -m pytest -v test_temperature.py -> to run the tests
 # by Zuzanna Magdalena Smolinska and Sondre Aasheim
+
 
 import pytest
 from temperature import Temperature
 
 
-# Tests for the Temperature class
+# testing how temperatures are created: the default unit, case-insensitive units and read-only attributes
 
 def test_default_unit():
     """
@@ -42,7 +44,7 @@ def test_unit_is_read_only():
         t.unit = "F"
 
 
-# Validation tests for the constructor (init) of the Temperature class
+# testing that invalid temperatures are rejected: wrong units and values below absolute zero
 
 @pytest.mark.parametrize("bad_unit", ["X", "Celsius", "", "KK"])
 def test_invalid_unit_raises_error(bad_unit):
@@ -79,7 +81,7 @@ def test_exactly_absolute_zero_is_allowed(value, unit):
     assert t.to_kelvin() == pytest.approx(0, abs=1e-9)
 
 
-# Tests for the conversion methods of the Temperature class
+# testing the conversion methods at five reference points, converting from each of the three units
 
 TOL = 1e-9                                      # same tolerance as in the Temperature class
 
@@ -143,7 +145,7 @@ def test_convert_to_invalid_unit_raises_error():
         Temperature(100, "C").convert_to("X")
 
 
-# round-trip conversion tests: convert to another unit and back, should give the original value (within tolerance)
+# testing round-trip conversions: C -> F -> K -> C should give back the original temperature
 
 @pytest.mark.parametrize("c, f, k", REFERENCE_POINTS)
 def test_round_trip_c_f_k_c(c, f, k):
@@ -154,9 +156,10 @@ def test_round_trip_c_f_k_c(c, f, k):
     round_trip = original.convert_to("F").convert_to("K").convert_to("C")
 
     assert round_trip.unit == "C"
-    assert round_trip == original                           # uses our __eq__ with the tolerance
+    assert round_trip == original                               # uses our __eq__ with the tolerance
 
-# testing cross-unit round-trip conversions
+
+# testing all comparisons across different units, including equal temperatures and non-temperatures
 
 def test_equality_across_units():
     """
@@ -214,7 +217,7 @@ def test_comparison_with_non_temperature():
         t < 25                                                  # and ordering is not allowed at all
 
 
-# formatting tests
+# testing how temperatures are shown: repr() as code, str() in a readable way with two decimals
 
 def test_repr():
     """
