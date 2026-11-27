@@ -1,5 +1,5 @@
 # Tests for the Temperature class (Deliverable 4, INF201)
-# Written by Zuzanna Magdalena Smolinska and Sondre Aasheim
+# by Zuzanna Magdalena Smolinska and Sondre Aasheim
 
 import pytest
 from temperature import Temperature
