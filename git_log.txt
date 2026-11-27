@@ -1,0 +1,7 @@
+﻿* abd6eff - Zuzanna Magdalena Smolinska, 45 seconds ago : Finish Deliverable 4
+* aaacd53 - Zuzanna Magdalena Smolinska, 16 minutes ago : final corrections
+* c40ed74 - Zuzanna Magdalena Smolinska, 3 hours ago : task 2
+* 343e5fd - Zuzanna Magdalena Smolinska, 5 hours ago : fixing errors
+* 376d142 - Sondre, 26 hours ago : commit
+* d58c6b0 - ZuzannaMS, 27 hours ago : Add files via upload
+* fa794a6 - ZuzannaMS, 27 hours ago : Initial commit
